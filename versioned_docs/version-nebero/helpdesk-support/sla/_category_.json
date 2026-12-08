@@ -1,0 +1,10 @@
+{
+  "label": "SLA",
+  "position": 3,
+  "description": "SLA teams, SLA analysis and SLA levels.",
+  "link": {
+    "type": "generated-index",
+    "slug": "/helpdesk-support/sla",
+    "description": "SLA teams, SLA analysis and SLA levels."
+  }
+}

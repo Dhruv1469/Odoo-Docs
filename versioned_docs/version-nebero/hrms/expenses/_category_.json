@@ -1,0 +1,10 @@
+{
+  "label": "Expenses",
+  "position": 4,
+  "description": "Expense submission, approval, and reimbursement.",
+  "link": {
+    "type": "generated-index",
+    "slug": "/hrms/expenses",
+    "description": "Expense submission, approval, and reimbursement."
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "label": "Administration",
+  "position": 5,
+  "description": "User creation, employee creation, and access rights.",
+  "link": {
+    "type": "generated-index",
+    "slug": "/administration",
+    "description": "User creation, employee creation, and access rights."
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "label": "PBX",
+  "position": 4,
+  "description": "Live call cards, wrap-up, call history and PBX setup for Helpdesk Support.",
+  "link": {
+    "type": "generated-index",
+    "slug": "/helpdesk-support/pbx",
+    "description": "Live call cards, wrap-up, call history and PBX setup for Helpdesk Support."
+  }
+}

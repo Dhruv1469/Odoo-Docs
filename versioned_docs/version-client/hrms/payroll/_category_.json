@@ -1,0 +1,10 @@
+{
+  "label": "Payroll",
+  "position": 1,
+  "description": "Salary structures, payslips, and payroll runs.",
+  "link": {
+    "type": "generated-index",
+    "slug": "/hrms/payroll",
+    "description": "Salary structures, payslips, and payroll runs."
+  }
+}

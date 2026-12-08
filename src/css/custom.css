@@ -1,0 +1,1170 @@
+:root {
+  --ifm-font-family-base:
+    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --ifm-heading-font-family: 'Manrope', var(--ifm-font-family-base);
+  --ifm-font-weight-semibold: 600;
+  --ifm-heading-font-weight: 700;
+  --ifm-h2-font-size: 1.65rem;
+  --ifm-h3-font-size: 1.3rem;
+  --ifm-table-cell-padding: 0.7rem 0.95rem;
+  --ifm-table-stripe-background: transparent;
+
+  --ifm-color-primary: #d3222a;
+  --ifm-color-primary-dark: #be1e25;
+  --ifm-color-primary-darker: #b21d23;
+  --ifm-color-primary-darkest: #8f171c;
+  --ifm-color-primary-light: #db3d44;
+  --ifm-color-primary-lighter: #de4d53;
+  --ifm-color-primary-lightest: #e67d82;
+
+  --ifm-background-color: #f8f6f2;
+  --ifm-background-surface-color: #ffffff;
+  --ifm-font-color-base: #343a40;
+  --ifm-font-color-secondary: #6c757d;
+  --ifm-heading-color: #212529;
+  --ifm-code-font-size: 92%;
+  --ifm-global-radius: 8px;
+  --ifm-card-border-radius: 10px;
+  --ifm-navbar-height: 4rem;
+  --ifm-navbar-shadow: 0 1px 0 rgba(33, 37, 41, 0.1);
+  --docusaurus-highlighted-code-line-bg: rgba(211, 34, 42, 0.08);
+
+  /* New: shared motion + depth tokens for a more tactile, modern feel */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --shadow-sm: 0 1px 2px rgba(33, 37, 41, 0.06);
+  --shadow-md: 0 6px 20px rgba(33, 37, 41, 0.1);
+  --shadow-lg: 0 12px 32px rgba(33, 37, 41, 0.14);
+  --grid-line: rgba(22, 22, 29, 0.06);
+  --surface-hover: rgba(211, 34, 42, 0.07);
+  --surface-active: rgba(211, 34, 42, 0.12);
+
+  /* Brand accent palette — reused across the homepage module cards and the
+     auto-generated category/doc cards so both feel like the same system */
+  --accent-1: #7b4fd6; /* violet — Administration */
+  --accent-2: #d3222a; /* red — HRMS */
+  --accent-3: #0f9d8f; /* teal — Helpdesk */
+  --accent-4: #c98512; /* amber — Sales */
+  --accent-5: #2563eb; /* blue — Field Visit */
+}
+
+[data-theme='dark'] {
+  --ifm-color-primary: #ef5b5b;
+  --ifm-color-primary-dark: #ed4545;
+  --ifm-color-primary-darker: #ec3939;
+  --ifm-color-primary-darkest: #d41818;
+  --ifm-color-primary-light: #f17171;
+  --ifm-color-primary-lighter: #f27c7c;
+  --ifm-color-primary-lightest: #f5a0a0;
+
+  --ifm-background-color: #0d0f14;
+  --ifm-background-surface-color: #171a21;
+  --ifm-font-color-base: #e9ecef;
+  --ifm-font-color-secondary: #b7bbc0;
+  --ifm-heading-color: #f8f9fa;
+  --ifm-navbar-background-color: #12141a;
+  --docusaurus-highlighted-code-line-bg: rgba(239, 91, 91, 0.16);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 14px 36px rgba(0, 0, 0, 0.55);
+  --surface-hover: rgba(239, 91, 91, 0.1);
+  --surface-active: rgba(239, 91, 91, 0.18);
+
+  --accent-1: #c9a8fb;
+  --accent-2: #ef6169;
+  --accent-3: #3fd6c9;
+  --accent-4: #f5b94a;
+  --accent-5: #60a5fa;
+
+  --grid-line: rgba(255, 255, 255, 0.05);
+}
+
+/* Smooth light/dark theme swap for the two properties that actually flip */
+body,
+.navbar,
+.theme-doc-sidebar-container,
+.menu__link,
+.theme-doc-markdown :not(pre) > code {
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  border: 2px solid var(--ifm-background-color);
+  border-radius: 999px;
+  background: var(--ifm-color-emphasis-300);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ifm-color-primary-lighter);
+}
+
+body {
+  background:
+    radial-gradient(
+      ellipse 900px 560px at 8% -5%,
+      color-mix(in srgb, var(--accent-1) 16%, transparent),
+      transparent 62%
+    ),
+    radial-gradient(
+      ellipse 800px 540px at 100% 0%,
+      color-mix(in srgb, var(--accent-3) 14%, transparent),
+      transparent 58%
+    ),
+    radial-gradient(
+      ellipse 750px 650px at 92% 100%,
+      color-mix(in srgb, var(--accent-4) 13%, transparent),
+      transparent 58%
+    ),
+    radial-gradient(
+      ellipse 650px 550px at 0% 96%,
+      color-mix(in srgb, var(--accent-2) 10%, transparent),
+      transparent 55%
+    ),
+    var(--ifm-background-color);
+  background-attachment: fixed;
+}
+
+[data-theme='dark'] body {
+  background:
+    radial-gradient(
+      ellipse 900px 560px at 8% -5%,
+      color-mix(in srgb, var(--accent-1) 10%, transparent),
+      transparent 62%
+    ),
+    radial-gradient(
+      ellipse 800px 540px at 100% 0%,
+      color-mix(in srgb, var(--accent-3) 8%, transparent),
+      transparent 58%
+    ),
+    radial-gradient(
+      ellipse 750px 650px at 92% 100%,
+      color-mix(in srgb, var(--accent-4) 7%, transparent),
+      transparent 58%
+    ),
+    radial-gradient(
+      ellipse 650px 550px at 0% 96%,
+      color-mix(in srgb, var(--accent-2) 6%, transparent),
+      transparent 55%
+    ),
+    var(--ifm-background-color);
+  background-attachment: fixed;
+}
+
+@media screen and (max-width: 996px) {
+  body {
+    background-attachment: scroll;
+  }
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  letter-spacing: -0.015em;
+}
+
+.navbar {
+  border-bottom: 1px solid var(--ifm-color-emphasis-200);
+  background: var(--ifm-background-surface-color);
+  /* No backdrop-filter here: it would make this bar the containing block for the mobile side
+     panel (position: fixed), squashing the panel into the bar's height. */
+}
+
+/* Slight lift once the page scrolls under a sticky navbar */
+.navbar--sticky {
+  box-shadow: 0 4px 16px rgba(33, 37, 41, 0.06);
+}
+
+.navbar__inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 1.1rem;
+}
+
+.navbar__logo img {
+  width: auto;
+  height: 1.7rem;
+  transition: transform 0.2s var(--ease-out);
+}
+
+.navbar__brand:hover .navbar__logo img {
+  transform: rotate(-4deg) scale(1.05);
+}
+
+.navbar__title {
+  color: var(--ifm-heading-color);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.navbar__link,
+.navbar__item .navbar__link {
+  position: relative;
+  border-radius: 6px;
+  padding: 0.4rem 0.65rem;
+  color: var(--ifm-font-color-secondary);
+  font-size: 0.86rem;
+  font-weight: 700;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.navbar__link:hover,
+.navbar__link--active,
+.navbar__item .navbar__link.active {
+  background: var(--surface-hover);
+  color: var(--ifm-color-primary);
+  text-decoration: none;
+}
+
+.navbar__search-input {
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 999px;
+  background: var(--ifm-background-color);
+  color: var(--ifm-font-color-base);
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    width 0.2s var(--ease-out);
+  text-wrap: balance;
+  /* Improves text wrapping on narrow mobile screens */
+}
+
+.navbar__search-input:focus {
+  border-color: var(--ifm-color-primary);
+  box-shadow: 0 0 0 3px var(--surface-active);
+}
+
+.navbar .dropdown__menu {
+  border: 1px solid var(--ifm-color-emphasis-200);
+  border-radius: 8px;
+  background: var(--ifm-background-surface-color);
+  box-shadow: var(--shadow-md);
+  animation: dropdownIn 0.15s var(--ease-out);
+}
+
+@keyframes dropdownIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.navbar .dropdown__link {
+  border-radius: 6px;
+  transition:
+    background-color 0.12s ease,
+    color 0.12s ease;
+}
+
+.navbar .dropdown__link:hover,
+.navbar .dropdown__link--active {
+  background: var(--surface-hover);
+  color: var(--ifm-color-primary);
+}
+
+@media (min-width: 997px) {
+  .navbar__inner {
+    position: relative;
+  }
+
+  .navbar .navbar__search {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: flex;
+    align-items: center;
+    transform: translate(-50%, -50%);
+  }
+
+  .navbar .navbar__search-input {
+    width: 23rem;
+  }
+}
+
+.theme-doc-sidebar-container {
+  border-right: 1px solid var(--ifm-color-emphasis-200) !important;
+  background: var(--ifm-background-surface-color);
+}
+
+.theme-doc-sidebar-menu {
+  padding: 0.25rem;
+}
+
+.menu__link {
+  position: relative;
+  border-radius: 6px;
+  color: var(--ifm-font-color-secondary);
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    padding-left 0.15s var(--ease-out);
+}
+
+.menu__link:hover {
+  padding-left: calc(var(--ifm-menu-link-padding-horizontal) + 3px);
+  background: var(--surface-hover);
+  color: var(--ifm-color-primary);
+}
+
+.menu__link--active {
+  color: var(--ifm-color-primary);
+  font-weight: 600;
+}
+
+.menu__link--active:not(.menu__link--sublist) {
+  background: var(--surface-active);
+}
+
+/* Animated left indicator bar on the active leaf item */
+.menu__list-item > .menu__link--active:not(.menu__link--sublist)::before {
+  position: absolute;
+  top: 15%;
+  left: -0.25rem;
+  width: 3px;
+  height: 70%;
+  border-radius: 999px;
+  background: var(--ifm-color-primary);
+  content: '';
+  animation: sidebarIndicatorIn 0.2s var(--ease-out);
+}
+
+@keyframes sidebarIndicatorIn {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+/* Smoother category expand/collapse than the default instant toggle */
+.menu__list {
+  overflow: hidden;
+  transition:
+    height 0.2s var(--ease-out),
+    opacity 0.15s ease;
+}
+
+.menu__list-item-collapsible {
+  border-radius: 6px;
+  transition: background-color 0.15s ease;
+}
+
+.menu__list-item-collapsible:hover {
+  background: var(--surface-hover);
+}
+
+.menu__list-item-collapsible:hover .menu__link {
+  background: transparent;
+}
+
+.menu__caret {
+  transition: transform 0.2s var(--ease-out);
+}
+
+.theme-doc-markdown {
+  color: var(--ifm-font-color-base);
+  line-height: 1.7;
+}
+
+.theme-doc-markdown.markdown h1:first-child {
+  --ifm-h1-font-size: 2.5rem;
+}
+
+/* A hairline under each section heading makes long procedure pages easy to scan */
+.theme-doc-markdown h2 {
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--ifm-color-emphasis-200);
+}
+
+.theme-doc-markdown :not(pre) > code {
+  border-radius: 3px;
+  background: rgba(84, 87, 217, 0.1);
+  color: #4143bd;
+}
+
+[data-theme='dark'] .theme-doc-markdown :not(pre) > code {
+  background: rgba(155, 157, 251, 0.16);
+  color: #d1d2fd;
+}
+
+.theme-admonition,
+.theme-code-block {
+  border-radius: 8px;
+  box-shadow: var(--shadow-sm);
+}
+
+.theme-admonition {
+  border-left-width: 4px;
+  transition: box-shadow 0.15s ease;
+}
+
+.theme-admonition:hover {
+  box-shadow: var(--shadow-md);
+}
+
+/* Table of contents: animated active-link indicator + hover slide,
+   mirroring the sidebar so left/right rails feel like one system */
+.table-of-contents {
+  border-left: 1px solid var(--ifm-color-emphasis-200);
+}
+
+.table-of-contents__link {
+  position: relative;
+  display: inline-block;
+  border-radius: 4px;
+  color: var(--ifm-font-color-secondary);
+  transition:
+    color 0.15s ease,
+    transform 0.15s var(--ease-out);
+}
+
+.table-of-contents__link:hover {
+  color: var(--ifm-color-primary);
+  transform: translateX(2px);
+  text-decoration: none;
+}
+
+.table-of-contents__link--active {
+  color: var(--ifm-color-primary);
+  font-weight: 600;
+}
+
+/* Content links get an animated underline instead of a static one */
+.theme-doc-markdown a:not(.pagination-nav__link):not(.card) {
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.15s ease;
+}
+
+.theme-doc-markdown a:not(.pagination-nav__link):not(.card):hover {
+  text-decoration-line: underline;
+  text-decoration-color: currentColor;
+}
+
+/* ---------------------------------------------------------------------
+   Step tracker: this is a "how do I do X" docs site, so numbered lists
+   are the most important element on the page. Replace the default
+   1. 2. 3. with connected circular badges so a procedure reads as a
+   path to follow rather than a plain list.
+--------------------------------------------------------------------- */
+.markdown ol {
+  margin-left: 0;
+  padding-left: 0;
+  list-style: none;
+  counter-reset: step-counter;
+}
+
+.markdown ol > li {
+  position: relative;
+  min-height: 2rem;
+  margin-bottom: 1.15rem;
+  padding: 0.2rem 0 0.2rem 3rem;
+  counter-increment: step-counter;
+}
+
+.markdown ol > li::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  width: 2rem;
+  height: 2rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--ifm-color-primary) 15%, transparent);
+  color: var(--ifm-color-primary);
+  font-family: var(--ifm-heading-font-family);
+  font-size: 0.85rem;
+  font-weight: 700;
+  content: counter(step-counter);
+}
+
+.markdown ol > li:not(:last-child)::after {
+  position: absolute;
+  top: 2rem;
+  left: 0.99rem;
+  width: 2px;
+  height: calc(100% - 1.7rem);
+  min-height: 0.3rem;
+  background: var(--ifm-color-emphasis-200);
+  content: '';
+}
+
+.markdown ol > li > ol {
+  margin-top: 0.75rem;
+}
+
+/* Tables. Previously `overflow: hidden` was set here to round the corners, which also
+   overrode the theme's `overflow: auto` and clipped wide tables on phones with no way to
+   scroll. `overflow-x: auto` keeps the rounded corners AND lets a wide table scroll. */
+.theme-doc-markdown table {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--ifm-color-emphasis-200);
+  border-radius: 10px;
+  border-collapse: separate;
+  border-spacing: 0;
+  box-shadow: var(--shadow-sm);
+  font-size: 0.92rem;
+}
+
+.theme-doc-markdown table th,
+.theme-doc-markdown table td {
+  border: 0;
+  border-bottom: 1px solid var(--ifm-color-emphasis-200);
+  text-align: left;
+  vertical-align: top;
+}
+
+.theme-doc-markdown table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* On narrow screens, stop long-text columns from being squeezed to one word per line:
+   give every cell a readable minimum and let the table scroll sideways instead. */
+@media (max-width: 996px) {
+  .theme-doc-markdown table th,
+  .theme-doc-markdown table td {
+    min-width: 10rem;
+  }
+
+  .theme-doc-markdown table th:first-child,
+  .theme-doc-markdown table td:first-child {
+    min-width: 7.5rem;
+  }
+}
+
+.theme-doc-markdown table th {
+  background: var(--ifm-color-emphasis-100);
+  color: var(--ifm-font-color-secondary);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.theme-doc-markdown table thead tr {
+  border-bottom: 0;
+}
+
+.theme-doc-markdown table tbody tr:hover {
+  background: var(--surface-hover);
+}
+
+/* Buttons */
+.button {
+  border-radius: 8px;
+  transition:
+    transform 0.15s var(--ease-out),
+    box-shadow 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.button:hover {
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-1px);
+}
+
+.pagination-nav__link {
+  border-color: var(--ifm-color-emphasis-200);
+  border-radius: 10px;
+  background: var(--ifm-background-surface-color);
+  box-shadow: var(--shadow-sm);
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s var(--ease-out);
+}
+
+.pagination-nav__link:hover {
+  border-color: var(--ifm-color-primary);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.pagination-nav__sublabel {
+  color: var(--ifm-font-color-secondary);
+}
+
+/* ---------------------------------------------------------------------
+   Auto-generated category/doc cards (the grid you get on a category's
+   index page, e.g. /docs/sales). Docusaurus exposes stable classnames
+   for these — theme-doc-card-* — so they can be fully restyled without
+   swizzling/ejecting the underlying component.
+   Colors cycle through the same 4-hue brand palette as the homepage
+   module cards, keyed off each card's position in the grid row.
+--------------------------------------------------------------------- */
+.row > article[class*='docCardListItem'] {
+  --card-accent: var(--accent-1);
+  margin-bottom: 0;
+  padding: 0.5rem;
+}
+
+.row > article[class*='docCardListItem']:nth-of-type(4n + 2) {
+  --card-accent: var(--accent-2);
+}
+
+.row > article[class*='docCardListItem']:nth-of-type(4n + 3) {
+  --card-accent: var(--accent-3);
+}
+
+.row > article[class*='docCardListItem']:nth-of-type(4n + 4) {
+  --card-accent: var(--accent-4);
+}
+
+.theme-doc-card-container {
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+  border: 1px solid var(--ifm-color-emphasis-200) !important;
+  border-radius: 12px !important;
+  background:
+    linear-gradient(
+      165deg,
+      color-mix(in srgb, var(--card-accent) 12%, transparent),
+      transparent 60%
+    ),
+    var(--ifm-background-surface-color);
+  box-shadow: var(--shadow-sm) !important;
+  padding: 1.15rem 1.25rem !important;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.25s ease,
+    transform 0.2s var(--ease-out);
+}
+
+.theme-doc-card-container::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--card-accent);
+  content: '';
+}
+
+.theme-doc-card-container::after {
+  position: absolute;
+  top: 1.15rem;
+  right: 1.15rem;
+  color: var(--card-accent);
+  font-size: 1.1rem;
+  content: '→';
+  opacity: 0;
+  transform: translateX(-4px);
+  transition:
+    opacity 0.15s ease,
+    transform 0.15s var(--ease-out);
+}
+
+.theme-doc-card-container:hover {
+  border-color: var(--card-accent) !important;
+  box-shadow:
+    var(--shadow-md),
+    0 0 0 1px color-mix(in srgb, var(--card-accent) 35%, transparent) !important;
+  transform: translateY(-3px);
+}
+
+.theme-doc-card-container:hover::after {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.theme-doc-card-heading {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.4rem;
+  padding-right: 1.5rem;
+  font-family: var(--ifm-heading-font-family);
+  font-size: 1.02rem;
+  font-weight: 700;
+}
+
+.theme-doc-card-icon {
+  display: flex;
+  width: 2.35rem;
+  height: 2.35rem;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  margin-right: 0.75rem;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--card-accent) 14%, transparent);
+  font-size: 1.15rem;
+  font-style: normal;
+  line-height: 1;
+  transition: transform 0.2s var(--ease-out);
+}
+
+.theme-doc-card-container:hover .theme-doc-card-icon {
+  transform: scale(1.08) rotate(-3deg);
+}
+
+.theme-doc-card-title {
+  color: var(--ifm-heading-color);
+}
+
+.theme-doc-card-container .theme-doc-card-description {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 0;
+  color: var(--ifm-font-color-secondary);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  text-overflow: clip;
+  white-space: normal;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+
+.theme-doc-card-container .theme-doc-card-title {
+  white-space: normal;
+}
+
+/* Consistent, visible focus ring across keyboard navigation */
+a:focus-visible,
+button:focus-visible,
+.menu__link:focus-visible,
+.navbar__link:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+/* Mobile sidebar drawer: soften the slide-in with a shadow + easing */
+.navbar-sidebar {
+  box-shadow: var(--shadow-lg);
+}
+
+.navbar-sidebar__items {
+  transition: transform 0.25s var(--ease-out);
+}
+
+/* Version badge + breadcrumbs on doc pages */
+.theme-doc-version-badge {
+  border: none;
+  border-radius: 999px;
+  padding: 0.3rem 0.75rem;
+  background: color-mix(in srgb, var(--ifm-color-primary) 14%, transparent);
+  color: var(--ifm-color-primary);
+  font-weight: 700;
+}
+
+.theme-doc-breadcrumbs .breadcrumbs__link {
+  border-radius: 6px;
+  transition: background-color 0.15s ease;
+}
+
+.theme-doc-breadcrumbs .breadcrumbs__link:hover {
+  background: var(--surface-hover);
+}
+
+.theme-doc-breadcrumbs .breadcrumbs__item--active .breadcrumbs__link {
+  background: color-mix(in srgb, var(--ifm-color-primary) 12%, transparent);
+  color: var(--ifm-color-primary);
+}
+
+.footer.footer--dark {
+  background: linear-gradient(180deg, #191b2b, #12141a);
+}
+
+.footer__title,
+.footer__link-item,
+.footer__copyright {
+  color: #f8f9fa;
+}
+
+.footer__link-item {
+  transition:
+    color 0.15s ease,
+    padding-left 0.15s var(--ease-out);
+}
+
+.footer__link-item:hover {
+  padding-left: 3px;
+  color: #c7c8fb;
+}
+
+/* Gentle fade/rise for doc content on route change so navigating the sidebar
+   feels alive instead of an instant hard-cut */
+.theme-doc-markdown {
+  animation: contentIn 0.25s var(--ease-out);
+}
+
+@keyframes contentIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-doc-markdown,
+  .menu__list,
+  .navbar-sidebar__items,
+  .navbar .dropdown__menu {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Constrain oversized screenshots inside doc prose — especially the tall
+   portrait mobile captures (749x1600, 1080x2312) that otherwise render as
+   giant pillars. Landscape banners keep their natural content width; only
+   the portrait *height* is capped and every doc image is centered.
+   Applies to doc article images only — never navbar/logo or home cards. */
+.theme-doc-markdown.markdown img {
+  display: block;
+  margin: 1.5rem auto;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  max-height: 75vh;
+  border: 1px solid var(--ifm-color-emphasis-200);
+  border-radius: 8px;
+  box-shadow: var(--shadow-sm);
+  cursor: zoom-in;
+}
+
+/* ---- Navbar controls: docs picker (Nebero | Client), search, light/dark toggle ----
+   Evenly spaced so the controls never touch, and they shrink gracefully on narrower screens. */
+.navbar__items--right {
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.navbar__items--right > .navbar__item,
+.navbar__items--right > .navbar__search,
+.navbar__items--right > div {
+  margin: 0;
+}
+
+/* Docs picker styled as a pill, matching the light/dark toggle */
+.navbar__items--right .dropdown > .navbar__link {
+  padding: 0.35rem 0.95rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 999px;
+  background: var(--ifm-background-surface-color);
+  color: var(--ifm-font-color-base);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.navbar__items--right .dropdown > .navbar__link:hover {
+  border-color: var(--ifm-color-primary);
+  color: var(--ifm-font-color-base);
+}
+
+.navbar__items--right .dropdown > .navbar__link::after {
+  margin-left: 0.4rem;
+}
+
+.navbar__search {
+  margin-left: 0;
+}
+
+.navbar__search-input {
+  width: 14rem;
+  max-width: 100%;
+}
+
+@media (min-width: 997px) and (max-width: 1200px) {
+  .navbar__items--right {
+    gap: 0.5rem;
+  }
+
+  .navbar__search-input {
+    width: 10rem;
+  }
+}
+
+/* Mobile menu: give the docs picker room like the other menu items */
+.navbar-sidebar .dropdown > .navbar__link {
+  width: 100%;
+  border-radius: 6px;
+}
+
+/* ---- Responsive: laptop / tablet / phone ----
+   Large screens keep the full top bar. At 996px and below (Docusaurus' mobile breakpoint) the
+   top bar shows only the logo and the menu button, and everything else (search stays in the bar; docs picker,
+   light/dark toggle, and on docs pages the page list) opens in the side panel. */
+@media (max-width: 996px) {
+  /* Search stays in the top bar on every page (beside the menu button). The docs picker and the
+     light/dark toggle stay hidden here; they live in the side panel. */
+  .navbar__inner > .navbar__items--right {
+    flex: 0 0 auto;
+    gap: 0;
+  }
+
+  .navbar__inner > .navbar__items--right > :not([class*='navbarSearchContainer']) {
+    display: none;
+  }
+
+  /* Stock Docusaurus pins the search container to the right edge of the bar on mobile. */
+  .navbar__inner > .navbar__items--right > [class*='navbarSearchContainer'] {
+    right: 0.75rem;
+  }
+
+  /* While the side panel is open, hide the top bar's search icon: it sits right beside the
+     panel's close button and clashes with it. The panel has its own search field. */
+  .navbar.navbar-sidebar--show
+    .navbar__inner
+    > .navbar__items--right
+    > [class*='navbarSearchContainer'] {
+    visibility: hidden;
+  }
+
+  .navbar__inner > .navbar__items--right .navbar__search-input {
+    width: 2.25rem;
+  }
+
+  .navbar__inner > .navbar__items--right .navbar__search-input:focus {
+    width: min(14rem, 52vw);
+  }
+
+  /* Results open as a full-width sheet under the top bar instead of a clipped popover. */
+  .navbar .navbar__search [class*='dropdownMenu'] {
+    position: fixed !important;
+    top: calc(var(--ifm-navbar-height) + 0.5rem) !important;
+    left: 0.5rem !important;
+    right: 0.5rem !important;
+    width: auto !important;
+    max-width: none !important;
+    max-height: calc(100vh - var(--ifm-navbar-height) - 1.5rem);
+    max-height: calc(100dvh - var(--ifm-navbar-height) - 1.5rem);
+    margin-top: 0 !important;
+    overflow-y: auto;
+    z-index: 1000;
+  }
+
+  .navbar__inner {
+    padding: 0 0.75rem;
+  }
+
+  .navbar__toggle {
+    margin-right: 0.5rem;
+  }
+
+  .navbar-sidebar {
+    --ifm-navbar-sidebar-width: min(88vw, 360px);
+  }
+
+  .navbar-sidebar__brand {
+    padding: 0 0.5rem;
+  }
+
+  .navbar-sidebar .menu {
+    padding: 0.75rem;
+  }
+
+  .navbar-sidebar .menu__link {
+    padding: 0.7rem 0.9rem;
+    font-size: 1rem;
+    font-weight: 500;
+  }
+
+  /* The picker inside the panel reads like a labelled control, not a plain link */
+  .navbar-sidebar .dropdown > .navbar__link,
+  .navbar-sidebar .menu__list-item-collapsible > .menu__link {
+    border: 1px solid var(--ifm-color-emphasis-300);
+    border-radius: 10px;
+    font-weight: 600;
+  }
+
+  .theme-doc-markdown table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .theme-doc-markdown {
+    --ifm-h1-font-size: 2rem;
+    --ifm-h2-font-size: 1.45rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .theme-doc-markdown.markdown img {
+    max-height: 60vh;
+  }
+
+  .pagination-nav {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+}
+
+/* ---- Mobile side panel: slides in over a dimmed page ---- */
+@media (max-width: 996px) {
+  .navbar-sidebar {
+    border-right: 1px solid var(--ifm-color-emphasis-200);
+    border-radius: 0 20px 20px 0;
+    background: var(--ifm-background-surface-color);
+    box-shadow: 24px 0 60px rgba(8, 10, 20, 0.35);
+    transition:
+      transform 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+      visibility 0.38s;
+  }
+
+  .navbar-sidebar__backdrop {
+    background: rgba(8, 10, 20, 0.55);
+    backdrop-filter: blur(3px);
+  }
+
+  .navbar-sidebar__brand {
+    border-bottom: 1px solid var(--ifm-color-emphasis-200);
+  }
+
+  .navbar-sidebar--show .navbar-sidebar__items .menu__list-item {
+    animation: drawerItemIn 0.4s var(--ease-out) both;
+  }
+
+  .navbar-sidebar--show .navbar-sidebar__items .menu__list-item:nth-child(1) {
+    animation-delay: 0.1s;
+  }
+
+  .navbar-sidebar--show .navbar-sidebar__items .menu__list-item:nth-child(2) {
+    animation-delay: 0.15s;
+  }
+
+  .navbar-sidebar--show .navbar-sidebar__items .menu__list-item:nth-child(3) {
+    animation-delay: 0.2s;
+  }
+
+  .navbar-sidebar--show .navbar-sidebar__items .menu__list-item:nth-child(n + 4) {
+    animation-delay: 0.25s;
+  }
+}
+
+@keyframes drawerItemIn {
+  from {
+    opacity: 0;
+    transform: translateX(-14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar-sidebar,
+  .navbar-sidebar__items .menu__list-item {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   Search results (@easyops-cn/docusaurus-search-local)
+   - Selected row: darker red so white text keeps good contrast; matched words are bold.
+   - Desktop: dropdown is centred under the search box instead of hanging off its right edge.
+   - Side panel (phones): box fills the panel and the results flow inside it, so nothing is
+     cut off at the bottom and "See all results" can be reached by scrolling the panel.
+--------------------------------------------------------------------- */
+.navbar [class*='dropdownMenu'] [class*='suggestion'][class*='cursor'] {
+  background-color: var(--ifm-color-primary-darker);
+}
+
+[data-theme='dark'] .navbar [class*='dropdownMenu'] [class*='suggestion'][class*='cursor'] {
+  background-color: var(--ifm-color-primary-darkest);
+}
+
+.navbar [class*='dropdownMenu'] [class*='suggestion'][class*='cursor'] mark {
+  font-weight: 700;
+}
+
+@media (min-width: 997px) {
+  .navbar .navbar__search [class*='dropdownMenu'] {
+    left: 50% !important;
+    right: auto !important;
+    width: min(35rem, calc(100vw - 2rem));
+    max-height: calc(100vh - var(--ifm-navbar-height) - 1.5rem);
+    max-height: calc(100dvh - var(--ifm-navbar-height) - 1.5rem);
+    overflow-y: auto;
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 996px) {
+  /* Long titles wrap onto two lines instead of being cut off with an ellipsis. */
+  .navbar [class*='dropdownMenu'] [class*='suggestion'] {
+    height: auto !important;
+    min-height: 3.5rem;
+    padding-top: 0.4rem;
+    padding-bottom: 0.4rem;
+  }
+
+  .navbar [class*='dropdownMenu'] [class*='hitTitle'] {
+    display: -webkit-box;
+    overflow: hidden;
+    white-space: normal;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+  }
+
+  /* Side panel: the search box uses the full panel width... */
+  .navbar-sidebar [class*='searchBarContainer'] {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  /* The box keeps the same width before, during and after typing (it used to shrink on focus). */
+  .navbar-sidebar .navbar__search > span {
+    display: block !important;
+    width: 100%;
+  }
+
+  .navbar-sidebar .navbar__search-input {
+    width: 100% !important;
+    max-width: 100%;
+  }
+
+  /* Reserve room for the panel's scrollbar so the content does not shift when results appear. */
+  .navbar-sidebar .navbar-sidebar__item {
+    scrollbar-gutter: stable;
+    scrollbar-width: thin;
+  }
+
+  /* The magnifier icon stays centred on the 2.5rem input, not on the (taller) container. */
+  .navbar-sidebar [class*='searchIcon'] {
+    top: 1.25rem;
+  }
+
+  /* ...and its results sit in the panel (scrolling with it) instead of floating over the page. */
+  .navbar .navbar-sidebar .navbar__search [class*='dropdownMenu'] {
+    position: static !important;
+    width: 100% !important;
+    max-height: none;
+    margin-top: 0.5rem !important;
+    overflow: visible;
+  }
+}

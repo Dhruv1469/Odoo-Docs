@@ -1,0 +1,10 @@
+{
+  "label": "Sales",
+  "position": 2,
+  "description": "Creating, sending and confirming quotations and sales orders.",
+  "link": {
+    "type": "generated-index",
+    "slug": "/sales/sales",
+    "description": "Creating, sending and confirming quotations and sales orders."
+  }
+}

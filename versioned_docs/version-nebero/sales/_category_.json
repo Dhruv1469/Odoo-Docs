@@ -1,0 +1,10 @@
+{
+  "label": "Sales",
+  "position": 4,
+  "description": "Documentation for the Sales modules: CRM and Sales.",
+  "link": {
+    "type": "generated-index",
+    "slug": "/sales",
+    "description": "Documentation for the Sales modules: CRM and Sales."
+  }
+}

@@ -1,0 +1,244 @@
+.toggle {
+  display: flex;
+  align-items: center;
+}
+
+.toggleButton {
+  position: relative;
+  width: 46px;
+  height: 24px;
+  flex: none;
+  overflow: hidden;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 999px;
+  background: linear-gradient(180deg, #bfe3ff 0%, #d8f0d0 100%);
+  cursor: pointer;
+  transition:
+    background 0.5s ease,
+    border-color 0.2s ease,
+    transform 0.15s var(--ease-out, ease);
+}
+
+.toggleButton:hover {
+  transform: scale(1.04);
+}
+
+.toggleButtonDisabled {
+  cursor: default;
+  opacity: 0.6;
+  transform: none;
+}
+
+:global(html[data-theme='dark']) .toggleButton {
+  background: linear-gradient(180deg, #0c1030 0%, #181f42 100%);
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+}
+
+.cloud {
+  position: absolute;
+  top: 4px;
+  left: 6px;
+  width: 8px;
+  height: 4px;
+  border-radius: 5px;
+  background: #fff;
+  opacity: 0.9;
+  box-shadow: 4px 1px 0 -1px #fff;
+  transition: opacity 0.4s ease;
+}
+
+:global(html[data-theme='dark']) .cloud {
+  opacity: 0;
+}
+
+.hill {
+  position: absolute;
+  bottom: -13px;
+  height: 20px;
+  border-radius: 50%;
+  background: #3fa25a;
+  transition:
+    opacity 0.4s ease,
+    transform 0.5s ease;
+}
+
+.hillOne {
+  left: -12%;
+  right: -12%;
+}
+
+.hillTwo {
+  left: 6px;
+  width: 20px;
+  height: 14px;
+  bottom: -15px;
+  background: #57b56c;
+  opacity: 0.9;
+}
+
+:global(html[data-theme='dark']) .hill {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.stars {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+:global(html[data-theme='dark']) .stars {
+  opacity: 1;
+}
+
+.stars i {
+  transition:
+    top 0.5s ease,
+    left 0.5s ease;
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: #fff;
+  animation: toggle-twinkle 1.8s ease-in-out infinite;
+}
+
+.stars i:nth-child(1) {
+  top: 5px;
+  left: 8px;
+  animation-delay: 0s;
+}
+.stars i:nth-child(2) {
+  top: 11px;
+  left: 16px;
+  animation-delay: 0.5s;
+}
+.stars i:nth-child(3) {
+  top: 6px;
+  left: 24px;
+  animation-delay: 1s;
+}
+.stars i:nth-child(4) {
+  top: 14px;
+  left: 6px;
+  animation-delay: 0.3s;
+}
+
+@keyframes toggle-twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+}
+
+.knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffe9a8, #f5a623);
+  box-shadow: 0 0 8px rgba(245, 166, 35, 0.6);
+  transition:
+    left 0.35s cubic-bezier(0.65, 0, 0.35, 1),
+    background 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+:global(html[data-theme='dark']) .knob {
+  left: 25px;
+  background: #e9edff;
+  box-shadow:
+    inset -5px -2px 0 0 #181f42,
+    0 0 6px rgba(200, 208, 255, 0.5);
+}
+
+/* System mode: follows the device. The light and dark scenes above are unchanged; here they are
+   shown side by side (day on the left half, night on the right half) with the knob in the middle.
+   The `html[data-theme]` prefix keeps these rules stronger than the dark-theme rules above. */
+:global(html[data-theme]) .systemMode {
+  background:
+    linear-gradient(180deg, #bfe3ff 0%, #d8f0d0 100%) left / 50% 100% no-repeat,
+    linear-gradient(180deg, #0c1030 0%, #181f42 100%) right / 50% 100% no-repeat;
+}
+
+:global(html[data-theme]) .systemMode .cloud {
+  opacity: 0.9;
+}
+
+:global(html[data-theme]) .systemMode .hill {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(0 50% 0 0);
+}
+
+:global(html[data-theme]) .systemMode .hillTwo {
+  opacity: 0.9;
+}
+
+:global(html[data-theme]) .systemMode .stars {
+  opacity: 1;
+}
+
+/* in system mode the stars sit in the free space to the right of the knob */
+.systemMode .stars i:nth-child(1) {
+  top: 4px;
+  left: 35px;
+}
+
+.systemMode .stars i:nth-child(2) {
+  top: 12px;
+  left: 40px;
+}
+
+.systemMode .stars i:nth-child(3) {
+  top: 17px;
+  left: 35px;
+}
+
+.systemMode .stars i:nth-child(4) {
+  top: 6px;
+  left: 41px;
+}
+
+:global(html[data-theme]) .systemMode .knob {
+  left: calc(50% - 9.5px);
+  overflow: hidden;
+  background: linear-gradient(90deg, #f5a623 50%, #e9edff 50%);
+  box-shadow: none;
+}
+
+/* the dark "bite" that turns the right half of the knob into a moon */
+.systemMode .knob::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  right: -1px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #181f42;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stars i,
+  .toggleButton,
+  .hill,
+  .cloud,
+  .stars,
+  .knob {
+    animation: none !important;
+    transition: none !important;
+  }
+}

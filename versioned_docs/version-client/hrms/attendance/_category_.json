@@ -1,0 +1,10 @@
+{
+  "label": "Attendance",
+  "position": 3,
+  "description": "Check-in and check-out tracking, attendance records and attendance corrections.",
+  "link": {
+    "type": "generated-index",
+    "slug": "/hrms/attendance",
+    "description": "Check-in and check-out tracking, attendance records and attendance corrections."
+  }
+}

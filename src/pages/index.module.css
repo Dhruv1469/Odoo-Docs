@@ -1,0 +1,891 @@
+/* Homepage. Colours come from the site tokens in src/css/custom.css so light and dark both work. */
+.homeWrapper {
+  --line: var(--ifm-color-emphasis-200);
+}
+
+.stage {
+  position: relative;
+  overflow: hidden;
+}
+
+.wrap {
+  position: relative;
+  z-index: 1;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 max(24px, env(safe-area-inset-left)) 0 max(24px, env(safe-area-inset-right));
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 56px;
+  align-items: center;
+  padding: 84px 0 72px;
+}
+
+.hero > * {
+  min-width: 0;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: var(--ifm-background-surface-color);
+  color: var(--ifm-font-color-secondary);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.pill i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ifm-color-primary);
+}
+
+.title {
+  margin: 20px 0 18px;
+  font-size: clamp(38px, 5.4vw, 64px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+.lead {
+  max-width: 520px;
+  margin: 0 0 28px;
+  color: var(--ifm-font-color-secondary);
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 540px;
+  padding: 6px 8px 6px 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--ifm-background-surface-color);
+  box-shadow: var(--shadow-md);
+  color: var(--ifm-font-color-secondary);
+  font: inherit;
+  text-align: left;
+  cursor: text;
+}
+
+.search:hover,
+.search:focus-visible {
+  border-color: var(--ifm-color-primary);
+}
+
+.search > span:first-of-type {
+  flex: 1;
+  min-width: 0;
+  padding: 11px 0;
+  overflow: hidden;
+  font-size: 15px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.searchBtn {
+  padding: 11px 18px;
+  border-radius: 10px;
+  background: var(--ifm-color-primary);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+[data-theme='dark'] .searchBtn {
+  color: #16080a;
+}
+
+.try {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  color: var(--ifm-font-color-secondary);
+  font-size: 14px;
+}
+
+.try a {
+  padding: 3px 12px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: var(--ifm-background-surface-color);
+  color: var(--ifm-font-color-base);
+  text-decoration: none;
+}
+
+.try a:hover {
+  border-color: var(--ifm-color-primary);
+  color: var(--ifm-font-color-base);
+}
+
+/* Guide index card (hero, right) */
+.docCard {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--ifm-background-surface-color);
+  box-shadow: var(--shadow-md);
+}
+
+.docBar {
+  display: flex;
+  gap: 6px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.docBar i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--line);
+}
+
+.docInner {
+  padding: 22px 24px 26px;
+}
+
+.crumb {
+  color: var(--ifm-font-color-secondary);
+  font-size: 13px;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px 0 14px;
+}
+
+.tabs button {
+  padding: 6px 13px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: none;
+  color: var(--ifm-font-color-secondary);
+  font: 600 13.5px var(--ifm-font-family-base);
+  cursor: pointer;
+}
+
+.tabs button.tabOn {
+  border-color: var(--c);
+  background: color-mix(in srgb, var(--c) 14%, transparent);
+  color: var(--ifm-font-color-base);
+}
+
+.guideList {
+  min-height: 210px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.guideList li {
+  margin: 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.guideList li:last-child {
+  border: 0;
+}
+
+.guideList a {
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  padding: 10px 0;
+  color: var(--ifm-font-color-base);
+  font-size: 14.5px;
+  text-decoration: none;
+}
+
+.guideList a:hover {
+  color: var(--ifm-color-primary);
+}
+
+.guideList span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.guideList em {
+  flex: none;
+  color: var(--ifm-font-color-secondary);
+  font-style: normal;
+}
+
+.more {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Sections */
+.section {
+  padding: 24px 0 64px;
+}
+
+.sectionHead {
+  margin-bottom: 24px;
+}
+
+.sectionHead h2 {
+  margin: 0;
+  font-size: 30px;
+  line-height: 1.1;
+}
+
+.sectionHead p {
+  margin: 6px 0 0;
+  color: var(--ifm-font-color-secondary);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 26px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--ifm-background-surface-color);
+  box-shadow: var(--shadow-md);
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 26px;
+  left: 26px;
+  height: 3px;
+  border-radius: 0 0 3px 3px;
+  background: var(--c);
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  border-color: var(--c);
+}
+
+.card p {
+  margin: 0;
+  color: var(--ifm-font-color-secondary);
+  font-size: 15px;
+}
+
+.cover {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+}
+
+.cardTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+
+.icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--c) 14%, transparent);
+  color: var(--c);
+}
+
+.icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.cardTitle {
+  margin: 0;
+  font-size: 21px;
+}
+
+.count {
+  margin-left: auto;
+  color: var(--ifm-font-color-secondary);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: auto 0 0;
+  padding: 6px 0 0;
+  list-style: none;
+}
+
+.topics li {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+}
+
+.topics a {
+  display: block;
+  padding: 4px 11px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ifm-font-color-base);
+  font-size: 13.5px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.topics a:hover {
+  border-color: var(--c);
+  color: var(--c);
+}
+
+.start {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.startCard {
+  min-width: 0;
+  display: grid;
+  gap: 6px;
+  padding: 20px 22px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--c);
+  border-radius: 12px;
+  background: var(--ifm-background-surface-color);
+  color: var(--ifm-font-color-base);
+  text-decoration: none;
+}
+
+.startCard:hover {
+  border-color: var(--c);
+  color: var(--ifm-font-color-base);
+}
+
+.startCard small {
+  color: var(--c);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.startCard b,
+.startCard span {
+  overflow-wrap: anywhere;
+}
+
+.startCard b {
+  font: 700 17px var(--ifm-heading-font-family);
+}
+
+.startCard span {
+  color: var(--ifm-font-color-secondary);
+  font-size: 14px;
+}
+
+.how {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--ifm-background-surface-color);
+}
+
+.how div {
+  min-width: 0;
+  padding: 20px;
+  border-right: 1px solid var(--line);
+}
+
+.how div:last-child {
+  border: 0;
+}
+
+.how b {
+  display: block;
+  margin-bottom: 4px;
+  font: 700 15px var(--ifm-heading-font-family);
+}
+
+.how span {
+  color: var(--ifm-font-color-secondary);
+  font-size: 13.5px;
+}
+
+@media (max-width: 1000px) {
+  .start {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 48px 0;
+  }
+
+  .lead,
+  .search {
+    max-width: none;
+  }
+
+  .how {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .how div {
+    border-bottom: 1px solid var(--line);
+  }
+}
+
+@media (min-width: 1500px) {
+  .wrap {
+    max-width: 1320px;
+  }
+
+  .hero {
+    padding: 110px 0 90px;
+  }
+}
+
+@media (max-width: 700px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .wrap {
+    padding: 0 16px;
+  }
+
+  .hero {
+    gap: 32px;
+    padding: 32px 0 40px;
+  }
+
+  .lead {
+    margin-bottom: 22px;
+    font-size: 16px;
+  }
+
+  .search {
+    padding: 4px 6px 4px 14px;
+  }
+
+  .search > span:first-of-type {
+    font-size: 14px;
+  }
+
+  .searchBtn {
+    padding: 9px 14px;
+    font-size: 14px;
+  }
+
+  .docInner {
+    padding: 18px;
+  }
+
+  .guideList {
+    min-height: 0;
+  }
+
+  .section {
+    padding: 16px 0 40px;
+  }
+
+  .sectionHead h2 {
+    font-size: 24px;
+  }
+
+  .card {
+    padding: 20px;
+  }
+
+  .card::before {
+    right: 20px;
+    left: 20px;
+  }
+
+  .start,
+  .how {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .how div {
+    border-right: 0;
+  }
+
+  .how div:last-child {
+    border-bottom: 0;
+  }
+
+  .title {
+    margin: 16px 0 14px;
+  }
+
+  .try {
+    gap: 6px;
+  }
+
+  .startCard {
+    padding: 16px 18px;
+  }
+}
+
+/* Very small phones (320-380px): keep the search bar on one line */
+@media (max-width: 380px) {
+  .search {
+    gap: 8px;
+    padding-left: 12px;
+  }
+
+  .searchBtn {
+    padding: 9px 11px;
+  }
+
+  .docInner {
+    padding: 16px 14px;
+  }
+
+  .tabs button {
+    padding: 5px 11px;
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+
+  .card:hover {
+    transform: none;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   Light theme: cool slate page, subtle blue/teal/red glows, white cards with a bold coloured
+   edge and a light tint of their module colour. Layout is unchanged. Nothing applies in dark mode.
+--------------------------------------------------------------------- */
+[data-theme='light'] .homeWrapper {
+  --line: rgba(33, 37, 41, 0.11);
+  --grid-line: rgba(22, 22, 29, 0.07);
+  background: #f8f6f2;
+}
+
+[data-theme='light'] .stage {
+  background-image:
+    radial-gradient(
+      circle 280px at calc(100% - 150px) 170px,
+      #c3a9f5 0,
+      #c3a9f5 calc(280px - 0.5px),
+      transparent 280px
+    ),
+    radial-gradient(
+      circle 100px at calc(100% - 410px) 10px,
+      #f6c56a 0,
+      #f6c56a calc(100px - 0.5px),
+      transparent 100px
+    ),
+    radial-gradient(
+      circle 75px at calc(100% - 55px) 405px,
+      #6fd3c3 0,
+      #6fd3c3 calc(75px - 0.5px),
+      transparent 75px
+    ),
+    radial-gradient(
+      circle 180px at 30px 240px,
+      #f5a3a3 0,
+      #f5a3a3 calc(180px - 0.5px),
+      transparent 180px
+    ),
+    radial-gradient(
+      circle 28px at calc(100% - 458px) 413px,
+      #e5252a 0,
+      #e5252a calc(28px - 0.5px),
+      transparent 28px
+    ),
+    radial-gradient(
+      circle 220px at calc(100% - 60px) 860px,
+      #8fdccf 0,
+      #8fdccf calc(220px - 0.5px),
+      transparent 220px
+    ),
+    radial-gradient(
+      circle 160px at 30px 850px,
+      #f6cd75 0,
+      #f6cd75 calc(160px - 0.5px),
+      transparent 160px
+    );
+  background-repeat: no-repeat;
+}
+
+[data-theme='light'] .pill {
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(33, 37, 41, 0.1);
+}
+
+[data-theme='light'] .pill i {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ifm-color-primary) 22%, transparent);
+}
+
+/* The h1 is a full-width block, so the gradient used to stretch over the whole column and the
+   short title only ever showed its dark end. fit-content makes the gradient span the text. */
+[data-theme='light'] .title {
+  width: fit-content;
+  max-width: 100%;
+  padding-bottom: 0.08em;
+  background: linear-gradient(95deg, #15171c 0%, #8f171c 38%, #e5252a 72%, #f0634a 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+[data-theme='light'] .search {
+  background: #fff;
+  border-color: rgba(33, 37, 41, 0.16);
+  box-shadow:
+    0 1px 2px rgba(33, 37, 41, 0.08),
+    0 14px 32px -12px color-mix(in srgb, var(--ifm-color-primary) 38%, transparent);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+[data-theme='light'] .search:hover,
+[data-theme='light'] .search:focus-visible {
+  box-shadow:
+    0 0 0 4px color-mix(in srgb, var(--ifm-color-primary) 14%, transparent),
+    0 14px 32px -12px color-mix(in srgb, var(--ifm-color-primary) 45%, transparent);
+}
+
+[data-theme='light'] .searchBtn {
+  background: linear-gradient(
+    180deg,
+    var(--ifm-color-primary-light),
+    var(--ifm-color-primary-dark)
+  );
+  box-shadow: 0 4px 12px -2px color-mix(in srgb, var(--ifm-color-primary) 55%, transparent);
+}
+
+[data-theme='light'] .try a {
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(33, 37, 41, 0.08);
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+[data-theme='light'] .try a:hover {
+  transform: translateY(-1px);
+}
+
+[data-theme='light'] .docCard {
+  border-color: rgba(255, 255, 255, 0.95);
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow:
+    0 1px 2px rgba(33, 37, 41, 0.08),
+    0 24px 56px -20px color-mix(in srgb, var(--accent-1) 45%, transparent),
+    0 0 0 1px rgba(33, 37, 41, 0.08);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  backdrop-filter: blur(14px) saturate(1.3);
+}
+
+[data-theme='light'] .docBar {
+  background: linear-gradient(180deg, rgba(33, 37, 41, 0.04), transparent);
+}
+
+[data-theme='light'] .docBar i:nth-child(1) {
+  background: #ff6b6b;
+}
+
+[data-theme='light'] .docBar i:nth-child(2) {
+  background: #ffc14d;
+}
+
+[data-theme='light'] .docBar i:nth-child(3) {
+  background: #4fd18b;
+}
+
+/* Module cards: white with a light tint of the module colour, a clear coloured edge and
+   a soft coloured shadow */
+[data-theme='light'] .card {
+  border-color: color-mix(in srgb, var(--c) 30%, rgba(33, 37, 41, 0.1));
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--c) 12%, #fff) 0%,
+    color-mix(in srgb, var(--c) 3%, #fff) 75%
+  );
+  box-shadow:
+    0 1px 2px rgba(33, 37, 41, 0.06),
+    0 16px 32px -16px color-mix(in srgb, var(--c) 50%, transparent);
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+[data-theme='light'] .card:hover {
+  border-color: color-mix(in srgb, var(--c) 55%, #fff);
+  box-shadow:
+    0 2px 4px rgba(33, 37, 41, 0.08),
+    0 24px 40px -16px color-mix(in srgb, var(--c) 60%, transparent);
+}
+
+[data-theme='light'] .startCard {
+  border-color: color-mix(in srgb, var(--c) 28%, rgba(33, 37, 41, 0.1));
+  background: linear-gradient(90deg, color-mix(in srgb, var(--c) 9%, #fff), #fff 70%);
+  box-shadow:
+    0 1px 2px rgba(33, 37, 41, 0.06),
+    0 10px 24px -14px color-mix(in srgb, var(--c) 50%, transparent);
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease;
+}
+
+[data-theme='light'] .startCard:hover {
+  transform: translateY(-2px);
+}
+
+[data-theme='light'] .how {
+  background: #fff;
+  box-shadow:
+    0 1px 2px rgba(33, 37, 41, 0.08),
+    0 14px 30px -16px rgba(33, 37, 41, 0.22);
+}
+
+/* Rounded-square accents (solid, no blur) */
+[data-theme='light'] .stage::before,
+[data-theme='light'] .stage::after {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+}
+
+[data-theme='light'] .stage::before {
+  left: 110px;
+  top: 405px;
+  width: 76px;
+  height: 76px;
+  border-radius: 20px;
+  background: #8fb2ff;
+  transform: rotate(16deg);
+}
+
+[data-theme='light'] .stage::after {
+  left: 330px;
+  top: 22px;
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  background: #14b8a6;
+  transform: rotate(18deg);
+}
+
+/* No decorative lines: drop the card top bar and the start-card edge */
+[data-theme='light'] .card::before {
+  display: none;
+}
+
+[data-theme='light'] .startCard {
+  border-left-width: 1px;
+}
+
+/* Bold solid icon tiles */
+[data-theme='light'] .icon {
+  background: var(--c);
+  color: #fff;
+}
+
+[data-theme='light'] .topics a {
+  background: #fff;
+}
+
+/* Small solid colour markers instead of lines */
+[data-theme='light'] .startCard small::before {
+  content: '';
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  margin-right: 8px;
+  border-radius: 4px;
+  background: var(--c);
+  vertical-align: -1px;
+}
+
+[data-theme='light'] .how b::before {
+  content: '';
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--dot, var(--ifm-color-primary));
+}
+
+[data-theme='light'] .how div:nth-child(1) {
+  --dot: var(--accent-3);
+}
+[data-theme='light'] .how div:nth-child(2) {
+  --dot: var(--accent-5);
+}
+[data-theme='light'] .how div:nth-child(3) {
+  --dot: var(--accent-4);
+}
+[data-theme='light'] .how div:nth-child(4) {
+  --dot: var(--accent-2);
+}
+[data-theme='light'] .how div:nth-child(5) {
+  --dot: var(--accent-1);
+}
+
+@media (max-width: 900px) {
+  [data-theme='light'] .stage::before,
+  [data-theme='light'] .stage::after {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-theme='light'] .try a:hover,
+  [data-theme='light'] .startCard:hover {
+    transform: none;
+  }
+}

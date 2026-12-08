@@ -1,0 +1,10 @@
+{
+  "label": "Discuss",
+  "position": 5,
+  "description": "Internal messaging, channels, and notifications.",
+  "link": {
+    "type": "generated-index",
+    "slug": "/hrms/discuss",
+    "description": "Internal messaging, channels, and notifications."
+  }
+}

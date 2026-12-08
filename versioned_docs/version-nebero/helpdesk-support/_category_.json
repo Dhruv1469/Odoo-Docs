@@ -1,0 +1,10 @@
+{
+  "label": "Helpdesk Support",
+  "position": 2,
+  "description": "Documentation for the Helpdesk Support module: tickets, teams, SLA and PBX calls.",
+  "link": {
+    "type": "generated-index",
+    "slug": "/helpdesk-support",
+    "description": "Documentation for the Helpdesk Support module: tickets, teams, SLA and PBX calls."
+  }
+}

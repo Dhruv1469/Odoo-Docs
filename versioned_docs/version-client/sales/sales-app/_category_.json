@@ -1,0 +1,10 @@
+{
+  "label": "Sales",
+  "position": 2,
+  "description": "Quotations, LED screen configuration, approvals and sales orders.",
+  "link": {
+    "type": "generated-index",
+    "slug": "/sales/sales",
+    "description": "Quotations, LED screen configuration, approvals and sales orders."
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "label": "CRM",
+  "position": 1,
+  "description": "Leads, opportunities, and the sales pipeline.",
+  "link": {
+    "type": "generated-index",
+    "slug": "/sales/crm",
+    "description": "Leads, opportunities, and the sales pipeline."
+  }
+}

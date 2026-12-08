@@ -1,0 +1,10 @@
+{
+  "label": "Field Visit",
+  "position": 4,
+  "description": "Logging on-site field visits, the manager approval flow, and GPS tracking when employees check in from the app.",
+  "link": {
+    "type": "generated-index",
+    "slug": "/field-visit",
+    "description": "Logging on-site field visits, the manager approval flow, and GPS tracking when employees check in from the app."
+  }
+}

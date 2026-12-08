@@ -1,0 +1,10 @@
+{
+  "label": "HRMS",
+  "position": 3,
+  "description": "Documentation for the HRMS modules: Payroll, Employee, Attendance, Expenses, and Discuss.",
+  "link": {
+    "type": "generated-index",
+    "slug": "/hrms",
+    "description": "Documentation for the HRMS modules: Payroll, Employee, Attendance, Expenses, and Discuss."
+  }
+}

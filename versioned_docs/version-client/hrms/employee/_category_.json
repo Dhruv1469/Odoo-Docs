@@ -1,0 +1,10 @@
+{
+  "label": "Employee",
+  "position": 2,
+  "description": "Employee records, HR settings and Time Off management.",
+  "link": {
+    "type": "generated-index",
+    "slug": "/hrms/employee",
+    "description": "Employee records, HR settings and Time Off management."
+  }
+}

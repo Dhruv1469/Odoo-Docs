@@ -1,0 +1,10 @@
+{
+  "label": "Tickets",
+  "position": 2,
+  "description": "Opening the module, creating and working tickets, teams, stages, scheduled tickets and check-in.",
+  "link": {
+    "type": "generated-index",
+    "slug": "/helpdesk-support/tickets",
+    "description": "Opening the module, creating and working tickets, teams, stages, scheduled tickets and check-in."
+  }
+}

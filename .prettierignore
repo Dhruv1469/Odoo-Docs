@@ -1,0 +1,5 @@
+build/
+classic/
+node_modules/
+.docusaurus/
+*.min.*
